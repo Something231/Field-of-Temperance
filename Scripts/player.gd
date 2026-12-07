@@ -22,17 +22,18 @@ var acceleration: Vector3 = Vector3.ZERO
 var temp_force: Vector3 = Vector3.ZERO
 var new_acceleration: Vector3 = Vector3.ZERO
 
-var up: Vector3 = Vector3(0, 10, 0)
+var up: Vector3 = Vector3(0, 20, 0)
 var on_ground: bool = false
 @onready var earth: Node3D = $".."
 var nv := Vector3.ZERO
 
 func resolve_position(mult:float):
-	unscaled_position_rel = unscaled_position_rel + velocity * mult + 0.5 * acceleration * (mult**2) + nv
-	nv = Vector3.ZERO
+	unscaled_position_rel = unscaled_position_rel + velocity * mult + 0.5 * acceleration * (mult**2)
 	position = unscaled_position_rel * 4696000 * invAu
 	unscaled_position = unscaled_position_rel + earth.unscaled_position
 	print(position)
+	print(velocity)
+	print(acceleration)
 
 func resolve_force(bodies):
 	for b in bodies:
@@ -50,7 +51,7 @@ func resolve_velocity(mult:float):
 		velocity = Vector3.ZERO
 	temp_force = Vector3.ZERO
 	acceleration = new_acceleration
-	print(acceleration)
+	#print(acceleration)
 
 func _input(event):
 
@@ -69,12 +70,16 @@ func _input(event):
 	
 	if event is InputEventKey:
 		if event.keycode == KEY_SPACE:
-			nv = up
-
+			print('jump') 
+			unscaled_position_rel = unscaled_position_rel + Vector3(0, 0.5, 0) * Au / 4696000
+			velocity = Vector3(0, 500.2, 0 )
+			print(velocity)
+			print("jkk")
+			
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print(position)
-	print("start")
+	#print(position)
+	#print("start")
 	add_to_group("Gravity_Affected")
 	unscaled_position_rel = position * Au / 4696000
 
@@ -84,7 +89,7 @@ func _process(delta: float) -> void:
 
 
 func _on_player_entered(area: Area3D) -> void:
-	print('E')
+	#print('E')
 	on_ground = true
 
 func _on_player_exited(area: Area3D) -> void:

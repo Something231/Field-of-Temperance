@@ -45,7 +45,7 @@ script = ExtResource("1_57t15")
 script = ExtResource("2_mw26y")
 mass = 1.989
 mass_mult = 30.0
-radius = 2000000.0
+radius = 4200000.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Sun" unique_id=984435357]
 mesh = SubResource("SphereMesh_p0ug0")
