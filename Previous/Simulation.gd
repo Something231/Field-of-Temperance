@@ -3,6 +3,8 @@ extends Node
 const G: float = 6.67428e-11
 const Au: float = 149597870700
 var all_bodies: Array[GravityBody] = []
+var all_players: Array[GravityPlayer] = []
+var all_gravity:Array = []
 @export var arb: float = 17520
 var run_speed: float 
 
@@ -13,11 +15,14 @@ func _ready() -> void:
 	var gravitational_parameter: float = 0
 	var total_mass: float = 0
 	for body in get_tree().get_nodes_in_group("Gravity_Affected"):
-		all_bodies.append(body)
-		total_mass += body.mass * 10**body.mass_mult
+		all_gravity.append(body)
+		if body is GravityBody:
+			all_bodies.append(body)
+			total_mass += body.mass * 10**body.mass_mult
 	gravitational_parameter = total_mass * G
+	print(all_bodies)
 	for i in all_bodies.size():
-		var b := all_bodies[i]
+		var b : GravityBody = all_bodies[i]
 		if b.circular_start:
 			if b.star_system == 1:
 				b.initial_velocity = Vector3(0, 0, b.direction * sqrt(G * b.sunmass / b.unscaled_position.length()))
@@ -30,13 +35,19 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	run_speed = delta * arb * 60
-	for b in all_bodies:
-		b.resolve_position(run_speed)
-	for b in all_bodies:
+	for b in all_gravity:
+		if b is GravityBody:
+			b.resolve_position(run_speed)
+		else: 
+			b.resolve_position(1)
+	for b in all_gravity:
 		b.resolve_force(all_bodies)
-	for b in all_bodies:
-		b.resolve_velocity(run_speed)
-	print((all_bodies[0].unscaled_position - all_bodies[1].unscaled_position).length()/Au)
+	for b in all_gravity:
+		if b is GravityBody:
+			b.resolve_velocity(run_speed)
+		else:
+			b.resolve_velocity(1) 
+	#print((all_bodies[0].unscaled_position - all_bodies[1].unscaled_position).length()/Au)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:

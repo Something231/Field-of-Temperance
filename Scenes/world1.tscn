@@ -1,3 +1,97 @@
 [gd_scene format=3 uid="uid://c7v3t207wjxqe"]
 
+[ext_resource type="Script" uid="uid://ck771e2fet8lm" path="res://Previous/Simulation.gd" id="1_57t15"]
+[ext_resource type="Script" uid="uid://pffdkgafq7n" path="res://Previous/GravityBody.gd" id="2_mw26y"]
+[ext_resource type="Script" uid="uid://d1d410n4w7l38" path="res://Scripts/player.gd" id="4_qge4x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_510q0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_p0ug0"]
+material = SubResource("StandardMaterial3D_510q0")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vv1ll"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8haie"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8haie"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_of2q4"]
+albedo_color = Color(1, 0.30775967, 0.59231424, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qge4x"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_rhonb"]
+material = SubResource("StandardMaterial3D_qge4x")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fp00p"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_8haie"]
+inner_radius = 50.0
+outer_radius = 100.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc7vn"]
+albedo_color = Color(0.48407775, 0.19189253, 1, 1)
+
 [node name="Node3D" type="Node3D" unique_id=1303306994]
+
+[node name="UI Manager" type="Node" parent="." unique_id=722801441]
+
+[node name="Simulation Manager" type="Node" parent="." unique_id=739211492]
+script = ExtResource("1_57t15")
+
+[node name="Bodies" type="Node3D" parent="." unique_id=1801983269]
+
+[node name="Sun" type="Node3D" parent="Bodies" unique_id=1702137335]
+script = ExtResource("2_mw26y")
+mass = 1.989
+mass_mult = 30.0
+radius = 2000000.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Sun" unique_id=984435357]
+mesh = SubResource("SphereMesh_p0ug0")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Sun" unique_id=675234398]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Sun/Area3D" unique_id=1389003158]
+shape = SubResource("SphereShape3D_vv1ll")
+
+[node name="Earth" type="Node3D" parent="Bodies" unique_id=360780317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 0, 0)
+script = ExtResource("2_mw26y")
+mass = 5.9719999999999995
+mass_mult = 24.0
+radius = 200.0
+circular_start = true
+body_color = Color(3.5616756e-06, 0.6783902, 0.46749556, 1)
+
+[node name="Player" type="Node3D" parent="Bodies/Earth" unique_id=2049280088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 205, 0)
+script = ExtResource("4_qge4x")
+
+[node name="Camera3D" type="Camera3D" parent="Bodies/Earth/Player" unique_id=1943604586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78940284, 0)
+
+[node name="Area3D" type="Area3D" parent="Bodies/Earth/Player" unique_id=409912459]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Earth/Player/Area3D" unique_id=538002513]
+shape = SubResource("CapsuleShape3D_8haie")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Earth/Player" unique_id=2001298664]
+mesh = SubResource("CapsuleMesh_8haie")
+surface_material_override/0 = SubResource("StandardMaterial3D_of2q4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Earth" unique_id=1470086730]
+mesh = SubResource("SphereMesh_rhonb")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Earth" unique_id=1222724192]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Earth/Area3D" unique_id=1952076986]
+shape = SubResource("SphereShape3D_fp00p")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1080160174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 250, 0)
+mesh = SubResource("TorusMesh_8haie")
+surface_material_override/0 = SubResource("StandardMaterial3D_fc7vn")
+
+[connection signal="area_entered" from="Bodies/Earth/Player/Area3D" to="Bodies/Earth/Player" method="_on_player_entered"]
+[connection signal="area_exited" from="Bodies/Earth/Player/Area3D" to="Bodies/Earth/Player" method="_on_player_exited"]

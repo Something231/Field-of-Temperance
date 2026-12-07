@@ -24,7 +24,7 @@ var unscaled_position: Vector3 = Vector3.ZERO
 
 func resolve_position(mult:float):
 	unscaled_position = unscaled_position + velocity * mult + 0.5 * acceleration * (mult**2)
-	position = unscaled_position * 10 * invAu
+	position = unscaled_position * 4696000 * invAu
 
 func resolve_force(bodies):
 	for b in bodies:
@@ -41,7 +41,7 @@ func resolve_velocity(mult:float):
 
 func _ready():
 	add_to_group("Gravity_Affected")
-	unscaled_position = position * Au / 10
+	unscaled_position = position * Au / 4696000
 	velocity = initial_velocity
 	var mesh: MeshInstance3D = $MeshInstance3D
 	var collision: CollisionShape3D = $Area3D/CollisionShape3D
