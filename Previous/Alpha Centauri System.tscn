@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://djh2h8rjs6jnu"]
 
-[ext_resource type="Script" uid="uid://ck771e2fet8lm" path="res://Solar System/Simulation.gd" id="1_3gly8"]
-[ext_resource type="Script" uid="uid://pffdkgafq7n" path="res://Solar System/GravityBody.gd" id="2_kiahh"]
-[ext_resource type="Script" uid="uid://cmciy3xbq15ti" path="res://Solar System/camera_3d.gd" id="3_kiahh"]
+[ext_resource type="Script" uid="uid://ck771e2fet8lm" path="res://Previous/Simulation.gd" id="1_3gly8"]
+[ext_resource type="Script" uid="uid://pffdkgafq7n" path="res://Previous/GravityBody.gd" id="2_kiahh"]
+[ext_resource type="Script" uid="uid://cmciy3xbq15ti" path="res://Previous/camera_3d.gd" id="3_kiahh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_510q0"]
 

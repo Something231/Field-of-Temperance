@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d0r62pr8w46uf"]
+
+[ext_resource type="Script" uid="uid://n0fprgfphrn8" path="res://Scripts/main_menu.gd" id="1_28flt"]
+
+[node name="Control" type="Control" unique_id=501524596]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28flt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=282832766]
+layout_mode = 0
+offset_left = -22.0
+offset_top = -19.0
+offset_right = 1188.0
+offset_bottom = 700.0
+color = Color(0.4281593, 0.6877518, 0.59980845, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1616247121]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 42.0
+offset_right = 1031.0
+offset_bottom = 264.0
+theme_override_font_sizes/normal_font_size = 90
+text = "Field of Temperance"
+
+[node name="StartButton" type="Button" parent="." unique_id=1787028842]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 388.0
+offset_right = 751.0
+offset_bottom = 456.0
+text = "Start"
+
+[node name="ExitButton" type="Button" parent="." unique_id=98995172]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 490.0
+offset_right = 754.0
+offset_bottom = 558.0
+text = "Exit"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Gravitational Simulation Godot"
-run/main_scene="uid://verp0d647qhy"
+config/name="Field of Temperance"
+run/main_scene="uid://d0r62pr8w46uf"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
