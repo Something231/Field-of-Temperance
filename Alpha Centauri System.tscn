@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://djh2h8rjs6jnu"]
+
+[ext_resource type="Script" uid="uid://ck771e2fet8lm" path="res://Solar System/Simulation.gd" id="1_3gly8"]
+[ext_resource type="Script" uid="uid://pffdkgafq7n" path="res://Solar System/GravityBody.gd" id="2_kiahh"]
+[ext_resource type="Script" uid="uid://cmciy3xbq15ti" path="res://Solar System/camera_3d.gd" id="3_kiahh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_510q0"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4rv5e"]
+material = SubResource("StandardMaterial3D_510q0")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5gl76"]
+
+[node name="Node3D" type="Node3D" unique_id=1124427394]
+
+[node name="Simulation Manager" type="Node" parent="." unique_id=189645916]
+script = ExtResource("1_3gly8")
+
+[node name="Bodies" type="Node3D" parent="." unique_id=582139156]
+
+[node name="Alpha Centauri A" type="Node3D" parent="Bodies" unique_id=1321919065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.2, 0, 0)
+script = ExtResource("2_kiahh")
+mass = 2.19
+mass_mult = 30.0
+radius = 15.0
+circular_start = true
+star_system = 2
+semi_major_axis_au = 23.5
+body_color = Color(0.9999998, 0.97290856, 0.31366733, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Alpha Centauri A" unique_id=570630331]
+mesh = SubResource("SphereMesh_4rv5e")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Alpha Centauri A" unique_id=1679463795]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Alpha Centauri A/Area3D" unique_id=1796574850]
+shape = SubResource("SphereShape3D_5gl76")
+
+[node name="Alpha Centauri B" type="Node3D" parent="Bodies" unique_id=1007109870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.8, 0, 0)
+script = ExtResource("2_kiahh")
+mass = 1.8
+mass_mult = 30.0
+radius = 11.0
+circular_start = true
+star_system = 2
+semi_major_axis_au = 23.5
+direction = -1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Alpha Centauri B" unique_id=452380243]
+mesh = SubResource("SphereMesh_4rv5e")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Alpha Centauri B" unique_id=181238852]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Alpha Centauri B/Area3D" unique_id=339243332]
+shape = SubResource("SphereShape3D_5gl76")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=113643018]
+transform = Transform3D(0.9953962, -0.047632843, 0.083171636, 0, 0.8677655, 0.49697396, -0.09584575, -0.49468598, 0.8637705, 3.7934332, 8.163579, 7.7222013)
+fov = 83.964294
+script = ExtResource("3_kiahh")
