@@ -24,7 +24,7 @@ var new_acceleration: Vector3 = Vector3.ZERO
 
 var up: Vector3 = Vector3(0, 20, 0)
 var on_ground: bool = false
-@onready var earth: Node3D = $".."
+@onready var earth: GravityBody = $".."
 var nv := Vector3.ZERO
 
 func resolve_position(mult:float):
@@ -35,20 +35,28 @@ func resolve_position(mult:float):
 	print(velocity)
 	print(acceleration)
 
+func apply_normal_force(ground):
+	var magnitude:float = (ground.unscaled_position-unscaled_position).length()
+	if magnitude != 0:
+		var grav:float = (G * (ground.mass * 10**ground.mass_mult * mass * 10**mass_mult)) / (magnitude**2)
+		temp_force = temp_force - grav * ((ground.unscaled_position-unscaled_position) / magnitude)
+	var normal: Vector3 = (unscaled_position - earth.unscaled_position).normalized()
+	var inward_velocity: float = velocity.dot(normal)
+	if inward_velocity < 0:
+		velocity -= normal * inward_velocity
+
 func resolve_force(bodies):
 	for b in bodies:
 		var magnitude:float = (b.unscaled_position-unscaled_position).length()
-		if magnitude != 0:
+		if magnitude != 0: 
 			var grav:float = (G * (b.mass * 10**b.mass_mult * mass * 10**mass_mult)) / (magnitude**2)
 			temp_force = temp_force + grav * ((b.unscaled_position-unscaled_position) / magnitude)
+	if on_ground:
+		apply_normal_force(earth)
 
 func resolve_velocity(mult:float):
-	if not on_ground:
-		new_acceleration = temp_force / (mass* 10**mass_mult)
-		velocity = velocity + 0.5*(acceleration + new_acceleration)*mult
-	else:
-		new_acceleration = Vector3.ZERO
-		velocity = Vector3.ZERO
+	new_acceleration = temp_force / (mass* 10**mass_mult)
+	velocity = velocity + 0.5*(acceleration + new_acceleration)*mult
 	temp_force = Vector3.ZERO
 	acceleration = new_acceleration
 	#print(acceleration)
@@ -75,7 +83,7 @@ func _input(event):
 			velocity = Vector3(0, 500.2, 0 )
 			print(velocity)
 			print("jkk")
-			
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#print(position)
@@ -89,7 +97,6 @@ func _process(delta: float) -> void:
 
 
 func _on_player_entered(area: Area3D) -> void:
-	#print('E')
 	on_ground = true
 
 func _on_player_exited(area: Area3D) -> void:
