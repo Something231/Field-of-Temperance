@@ -33,11 +33,11 @@ func resolve_position(mult:float):
 	unscaled_position_rel = unscaled_position_rel + velocity * mult + 0.5 * acceleration * (mult**2) + movement_velocity
 	position = unscaled_position_rel * 4696000 * invAu
 	unscaled_position = unscaled_position_rel + earth.unscaled_position
-	print(movement_velocity)
+	#print(movement_velocity)
 	movement_velocity = Vector3.ZERO
-	#print(position)
-	#print(velocity)
-	#print(acceleration)
+	print(position)
+	print(velocity)
+	print(acceleration)
 	
 
 func apply_normal_force(ground):
@@ -100,7 +100,7 @@ func _ready() -> void:
 	unscaled_position_rel = position * Au / 4696000
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_key_pressed(KEY_W):
 		movement_velocity = walk_speed * get_cam_perpendicular_direction()
 	if Input.is_key_pressed(KEY_S):
@@ -113,8 +113,8 @@ func _process(delta: float) -> void:
 		movement_velocity = -walk_speed * ground_normal.cross(get_cam_perpendicular_direction())
 
 
-func _on_player_entered(area: Area3D) -> void:
+func _on_player_entered(_area: Area3D) -> void:
 	on_ground = true
 
-func _on_player_exited(area: Area3D) -> void:
+func _on_player_exited(_area: Area3D) -> void:
 	on_ground = false
