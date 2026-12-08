@@ -35,9 +35,9 @@ func resolve_position(mult:float):
 	unscaled_position = unscaled_position_rel + earth.unscaled_position
 	#print(movement_velocity)
 	movement_velocity = Vector3.ZERO
-	print(position)
-	print(velocity)
-	print(acceleration)
+	#print(position)
+	#print(velocity)
+	#print(acceleration)
 	
 
 func apply_normal_force(ground):

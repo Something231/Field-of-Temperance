@@ -3,6 +3,14 @@
 [ext_resource type="Script" uid="uid://ck771e2fet8lm" path="res://Previous/Simulation.gd" id="1_57t15"]
 [ext_resource type="Script" uid="uid://pffdkgafq7n" path="res://Previous/GravityBody.gd" id="2_mw26y"]
 [ext_resource type="Script" uid="uid://d1d410n4w7l38" path="res://Scripts/player.gd" id="4_qge4x"]
+[ext_resource type="Script" uid="uid://b7cytyi5sg847" path="res://Scripts/fake_bodies.gd" id="4_vv1ll"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_8haie"]
+inner_radius = 50.0
+outer_radius = 100.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc7vn"]
+albedo_color = Color(0.48407775, 0.19189253, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_510q0"]
 
@@ -28,12 +36,9 @@ material = SubResource("StandardMaterial3D_qge4x")
 [sub_resource type="CylinderMesh" id="CylinderMesh_8haie"]
 height = 500.0
 
-[sub_resource type="TorusMesh" id="TorusMesh_8haie"]
-inner_radius = 50.0
-outer_radius = 100.0
+[sub_resource type="SphereMesh" id="SphereMesh_8haie"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc7vn"]
-albedo_color = Color(0.48407775, 0.19189253, 1, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_awjja"]
 
 [node name="Node3D" type="Node3D" unique_id=1303306994]
 
@@ -41,6 +46,11 @@ albedo_color = Color(0.48407775, 0.19189253, 1, 1)
 
 [node name="Simulation Manager" type="Node" parent="." unique_id=739211492]
 script = ExtResource("1_57t15")
+
+[node name="Donut" type="MeshInstance3D" parent="." unique_id=1080160174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 250, 0)
+mesh = SubResource("TorusMesh_8haie")
+surface_material_override/0 = SubResource("StandardMaterial3D_fc7vn")
 
 [node name="Bodies" type="Node3D" parent="." unique_id=1801983269]
 
@@ -95,10 +105,14 @@ shape = SubResource("SphereShape3D_fp00p")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 200, 0)
 mesh = SubResource("CylinderMesh_8haie")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1080160174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 250, 0)
-mesh = SubResource("TorusMesh_8haie")
-surface_material_override/0 = SubResource("StandardMaterial3D_fc7vn")
+[node name="Fake Bodies" type="Node3D" parent="." unique_id=1488320705]
+script = ExtResource("4_vv1ll")
+
+[node name="Sun" type="Node3D" parent="Fake Bodies" unique_id=1909501290]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Fake Bodies/Sun" unique_id=956293544]
+mesh = SubResource("SphereMesh_8haie")
+surface_material_override/0 = SubResource("StandardMaterial3D_awjja")
 
 [connection signal="area_entered" from="Bodies/Earth/Player/Area3D" to="Bodies/Earth/Player" method="_on_player_entered"]
 [connection signal="area_exited" from="Bodies/Earth/Player/Area3D" to="Bodies/Earth/Player" method="_on_player_exited"]
