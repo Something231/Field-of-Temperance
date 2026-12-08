@@ -14,6 +14,7 @@ const mass_mult: float = 0
 const G: float = 6.67428e-11
 const Au: float = 149597870700
 const invAu: float = 1.0/Au
+const walk_speed: float = 250 * 4
 
 var unscaled_position: Vector3 = Vector3.ZERO
 var unscaled_position_rel: Vector3 = Vector3.ZERO
@@ -21,6 +22,7 @@ var velocity: Vector3 = Vector3.ZERO
 var acceleration: Vector3 = Vector3.ZERO
 var temp_force: Vector3 = Vector3.ZERO
 var new_acceleration: Vector3 = Vector3.ZERO
+var movement_velocity: Vector3 = Vector3.ZERO
 
 var up: Vector3 = Vector3(0, 20, 0)
 var on_ground: bool = false
@@ -28,12 +30,15 @@ var on_ground: bool = false
 var nv := Vector3.ZERO
 
 func resolve_position(mult:float):
-	unscaled_position_rel = unscaled_position_rel + velocity * mult + 0.5 * acceleration * (mult**2)
+	unscaled_position_rel = unscaled_position_rel + velocity * mult + 0.5 * acceleration * (mult**2) + movement_velocity
 	position = unscaled_position_rel * 4696000 * invAu
 	unscaled_position = unscaled_position_rel + earth.unscaled_position
-	print(position)
-	print(velocity)
-	print(acceleration)
+	print(movement_velocity)
+	movement_velocity = Vector3.ZERO
+	#print(position)
+	#print(velocity)
+	#print(acceleration)
+	
 
 func apply_normal_force(ground):
 	var magnitude:float = (ground.unscaled_position-unscaled_position).length()
@@ -77,12 +82,15 @@ func _input(event):
 		)
 	
 	if event is InputEventKey:
-		if event.keycode == KEY_SPACE:
-			print('jump') 
+		if event.keycode == KEY_SPACE and on_ground:
 			unscaled_position_rel = unscaled_position_rel + Vector3(0, 0.5, 0) * Au / 4696000
 			velocity = Vector3(0, 500.2, 0 )
-			print(velocity)
-			print("jkk")
+
+func get_cam_perpendicular_direction() -> Vector3:
+		var ground_normal: Vector3 = (unscaled_position - earth.unscaled_position).normalized()
+		var cam_direction: Vector3 = -cam.global_transform.basis.z
+		var forward: Vector3 = (cam_direction - (cam_direction.dot(ground_normal)) * ground_normal).normalized()
+		return forward
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -93,7 +101,16 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if Input.is_key_pressed(KEY_W):
+		movement_velocity = walk_speed * get_cam_perpendicular_direction()
+	if Input.is_key_pressed(KEY_S):
+		movement_velocity = -walk_speed * get_cam_perpendicular_direction()
+	if Input.is_key_pressed(KEY_A):
+		var ground_normal: Vector3 = (unscaled_position - earth.unscaled_position).normalized()
+		movement_velocity = walk_speed * ground_normal.cross(get_cam_perpendicular_direction())
+	if Input.is_key_pressed(KEY_D):
+		var ground_normal: Vector3 = (unscaled_position - earth.unscaled_position).normalized()
+		movement_velocity = -walk_speed * ground_normal.cross(get_cam_perpendicular_direction())
 
 
 func _on_player_entered(area: Area3D) -> void:

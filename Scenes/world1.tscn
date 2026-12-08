@@ -25,6 +25,9 @@ material = SubResource("StandardMaterial3D_qge4x")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_fp00p"]
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_8haie"]
+height = 500.0
+
 [sub_resource type="TorusMesh" id="TorusMesh_8haie"]
 inner_radius = 50.0
 outer_radius = 100.0
@@ -87,6 +90,10 @@ mesh = SubResource("SphereMesh_rhonb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Earth/Area3D" unique_id=1952076986]
 shape = SubResource("SphereShape3D_fp00p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bodies/Earth" unique_id=1259164993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 200, 0)
+mesh = SubResource("CylinderMesh_8haie")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1080160174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 250, 0)
