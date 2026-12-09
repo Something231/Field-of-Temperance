@@ -22,7 +22,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var player_to_sun: Vector3 = (sun.position-player.position).normalized()
-	print(player_to_sun)
-	print(player.position)
+	#print(player_to_sun)
+	#print(player.position)
 	position = player.position + player_to_sun * fake_distance
-	print(position)
+	#print(position)

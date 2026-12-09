@@ -31,11 +31,10 @@ var nv := Vector3.ZERO
 
 func resolve_position(mult:float):
 	unscaled_position_rel = unscaled_position_rel + velocity * mult + 0.5 * acceleration * (mult**2) + movement_velocity
-	position = unscaled_position_rel * 4696000 * invAu
 	unscaled_position = unscaled_position_rel + earth.unscaled_position
 	#print(movement_velocity)
 	movement_velocity = Vector3.ZERO
-	#print(position)
+	print(global_position)
 	#print(velocity)
 	#print(acceleration)
 	

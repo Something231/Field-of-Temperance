@@ -24,8 +24,7 @@ var unscaled_position: Vector3 = Vector3.ZERO
 
 func resolve_position(mult:float):
 	unscaled_position = unscaled_position + velocity * mult + 0.5 * acceleration * (mult**2)
-	position = unscaled_position * 4696000 * invAu
-	#print(position)
+	#print(global_position)
 
 func resolve_force(bodies):
 	for b in bodies:
