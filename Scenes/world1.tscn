@@ -34,6 +34,7 @@ height = 500.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_awjja"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8haie"]
+height = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_8haie"]
 

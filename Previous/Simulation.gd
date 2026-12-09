@@ -63,6 +63,7 @@ func _process(delta: float) -> void:
 		else:
 			b.resolve_velocity(run_speed) 
 	#print((all_bodies[0].unscaled_position - all_bodies[1].unscaled_position).length()/Au)
+	player.resolve_ground_collision()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:

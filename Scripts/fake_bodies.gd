@@ -3,7 +3,7 @@ extends Node3D
 @onready var fake_sun: Node3D = $Sun
 @onready var fake_sun_mesh: MeshInstance3D = $Sun/MeshInstance3D
 @onready var sun: GravityBody = $"../Bodies/Sun"
-@onready var player: GravityBody = $"../Bodies/Earth"
+@onready var player: GravityPlayer = $"../Player"
 const fake_distance = 900
 const fake_radius = 300
 const color: Color = Color.DARK_ORANGE

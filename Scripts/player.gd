@@ -14,7 +14,7 @@ const mass_mult: float = 0
 const G: float = 6.67428e-11
 const Au: float = 149597870700
 const invAu: float = 1.0/Au
-const walk_speed: float = 250 * 10
+const walk_speed: float = 250 * 40
 
 var unscaled_position: Vector3 = Vector3.ZERO
 var velocity: Vector3 = Vector3.ZERO
@@ -62,6 +62,18 @@ func resolve_velocity(mult:float):
 	temp_force = Vector3.ZERO
 	acceleration = new_acceleration
 	#print(acceleration)
+
+func resolve_ground_collision():
+	var offset: Vector3 = unscaled_position - earth.unscaled_position
+	var distance: float = offset.length()
+	var normal: Vector3 = offset / distance
+	var minimum_distance: float = (earth.radius + 1.0) * Au / 4696000
+	if distance < minimum_distance:
+		unscaled_position = earth.unscaled_position + normal * minimum_distance
+		var inward_velocity: float = velocity.dot(normal)
+		if inward_velocity < 0:
+			velocity -= normal * inward_velocity
+
 
 func _input(event):
 
