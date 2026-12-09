@@ -3,7 +3,7 @@ extends Node3D
 @onready var fake_sun: Node3D = $Sun
 @onready var fake_sun_mesh: MeshInstance3D = $Sun/MeshInstance3D
 @onready var sun: GravityBody = $"../Bodies/Sun"
-@onready var player: GravityBody = $"../Bodies/Earth"
+@onready var player: GravityPlayer = $"../Player"
 const fake_distance = 900
 const fake_radius = 300
 const color: Color = Color.DARK_ORANGE
@@ -22,7 +22,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var player_to_sun: Vector3 = (sun.position-player.position).normalized()
-	print(player_to_sun)
-	print(player.position)
+	#print(player_to_sun)
+	#print(player.position)
 	position = player.position + player_to_sun * fake_distance
-	print(position)
+	#print(position)

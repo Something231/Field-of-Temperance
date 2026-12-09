@@ -14,10 +14,9 @@ const mass_mult: float = 0
 const G: float = 6.67428e-11
 const Au: float = 149597870700
 const invAu: float = 1.0/Au
-const walk_speed: float = 250 * 4
+const walk_speed: float = 250 * 40
 
 var unscaled_position: Vector3 = Vector3.ZERO
-var unscaled_position_rel: Vector3 = Vector3.ZERO
 var velocity: Vector3 = Vector3.ZERO
 var acceleration: Vector3 = Vector3.ZERO
 var temp_force: Vector3 = Vector3.ZERO
@@ -26,16 +25,14 @@ var movement_velocity: Vector3 = Vector3.ZERO
 
 var up: Vector3 = Vector3(0, 20, 0)
 var on_ground: bool = false
-@onready var earth: GravityBody = $".."
+@onready var earth: GravityBody = $"../Bodies/Earth"
 var nv := Vector3.ZERO
 
 func resolve_position(mult:float):
-	unscaled_position_rel = unscaled_position_rel + velocity * mult + 0.5 * acceleration * (mult**2) + movement_velocity
-	position = unscaled_position_rel * 4696000 * invAu
-	unscaled_position = unscaled_position_rel + earth.unscaled_position
+	unscaled_position = unscaled_position + velocity * mult + 0.5 * acceleration * (mult**2) + movement_velocity * mult
 	#print(movement_velocity)
 	movement_velocity = Vector3.ZERO
-	#print(position)
+	print(global_position)
 	#print(velocity)
 	#print(acceleration)
 	
@@ -66,6 +63,18 @@ func resolve_velocity(mult:float):
 	acceleration = new_acceleration
 	#print(acceleration)
 
+func resolve_ground_collision():
+	var offset: Vector3 = unscaled_position - earth.unscaled_position
+	var distance: float = offset.length()
+	var normal: Vector3 = offset / distance
+	var minimum_distance: float = (earth.radius + 1.0) * Au / 4696000
+	if distance < minimum_distance:
+		unscaled_position = earth.unscaled_position + normal * minimum_distance
+		var inward_velocity: float = velocity.dot(normal)
+		if inward_velocity < 0:
+			velocity -= normal * inward_velocity
+
+
 func _input(event):
 
 	if event is InputEventMouseButton:
@@ -83,8 +92,8 @@ func _input(event):
 	
 	if event is InputEventKey:
 		if event.keycode == KEY_SPACE and on_ground:
-			unscaled_position_rel = unscaled_position_rel + Vector3(0, 0.5, 0) * Au / 4696000
-			velocity = Vector3(0, 500.2, 0 )
+			unscaled_position = unscaled_position + Vector3(0, 0.5, 0) * Au / 4696000
+			velocity = velocity + Vector3(0, 750, 0 )
 
 func get_cam_perpendicular_direction() -> Vector3:
 		var ground_normal: Vector3 = (unscaled_position - earth.unscaled_position).normalized()
@@ -97,7 +106,7 @@ func _ready() -> void:
 	#print(position)
 	#print("start")
 	add_to_group("Gravity_Affected")
-	unscaled_position_rel = position * Au / 4696000
+	unscaled_position = position * Au / 4696000
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
