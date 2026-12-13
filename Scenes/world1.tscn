@@ -5,13 +5,6 @@
 [ext_resource type="Script" uid="uid://d1d410n4w7l38" path="res://Scripts/player.gd" id="4_qge4x"]
 [ext_resource type="Script" uid="uid://b7cytyi5sg847" path="res://Scripts/fake_bodies.gd" id="4_vv1ll"]
 
-[sub_resource type="TorusMesh" id="TorusMesh_8haie"]
-inner_radius = 50.0
-outer_radius = 100.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fc7vn"]
-albedo_color = Color(0.48407775, 0.19189253, 1, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_510q0"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_p0ug0"]
@@ -47,11 +40,6 @@ albedo_color = Color(1, 0.30775967, 0.59231424, 1)
 
 [node name="Simulation Manager" type="Node" parent="." unique_id=739211492]
 script = ExtResource("1_57t15")
-
-[node name="Donut" type="MeshInstance3D" parent="." unique_id=1080160174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 250, 0)
-mesh = SubResource("TorusMesh_8haie")
-surface_material_override/0 = SubResource("StandardMaterial3D_fc7vn")
 
 [node name="Bodies" type="Node3D" parent="." unique_id=1801983269]
 

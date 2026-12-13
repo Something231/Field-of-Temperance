@@ -1,0 +1,14 @@
+6-8 Bodies:
+	Star 67g - 14r
+	Comet - 0.5g - 16 minute orbit - 0.1r
+	Tidally Locked Planet - 1g - 5 minute orbit - 1.4r
+	Lava planet with a Water "Moon" - 1g - 10 minute orbit - 0.7r
+	Regular ass planet with regular moon - 1g - 15 minute orbit - 1r
+	Donut planet - 3g (from rotation speed) - 19 minute orbit - 2r
+	Huge Storm planet with paradise within - 1.5g - 23 minute orbit 3.1r
+
+	//Maybe (Black Hole / Gas giant in Binary)
+
+1g = 10m/s on surface
+radius 1 standard radius
+let 0.1r be 200m radius
