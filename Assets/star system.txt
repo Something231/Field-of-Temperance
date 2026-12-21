@@ -1,5 +1,5 @@
 6-8 Bodies:
-	Star 67g - 14r
+	Star r
 	Comet - 0.5g - 16 minute orbit - 0.1r
 	Tidally Locked Planet - 1g - 5 minute orbit - 1.4r
 	Lava planet with a Water "Moon" - 1g - 10 minute orbit - 0.7r
@@ -11,4 +11,10 @@
 
 1g = 10m/s on surface
 radius 1 standard radius
-let 0.1r be 200m radius
+let 0.1r be 200units radius
+Let the mass of "earth" be 6x10^27 kg:
+	=> 1r = Gx6x10^29 m
+
+K = 23200 * (1/2000) * sqrt(G * 6 * 10^23)
+Sun mass:
+	=> M = (K^3 * 4*pi^2)/(G * (5*60)^2)
