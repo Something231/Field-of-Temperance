@@ -45,9 +45,6 @@ script = ExtResource("1_57t15")
 
 [node name="Sun" type="Node3D" parent="Bodies" unique_id=1702137335]
 script = ExtResource("2_mw26y")
-mass = 1.989
-mass_mult = 30.0
-radius = 4200000.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Sun" unique_id=984435357]
 mesh = SubResource("SphereMesh_p0ug0")
@@ -60,9 +57,6 @@ shape = SubResource("SphereShape3D_vv1ll")
 [node name="Earth" type="Node3D" parent="Bodies" unique_id=360780317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 0, 0)
 script = ExtResource("2_mw26y")
-mass = 5.9719999999999995
-mass_mult = 24.0
-radius = 200.0
 circular_start = true
 body_color = Color(3.5616756e-06, 0.6783902, 0.46749556, 1)
 
