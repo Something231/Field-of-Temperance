@@ -43,32 +43,118 @@ script = ExtResource("1_57t15")
 
 [node name="Bodies" type="Node3D" parent="." unique_id=1801983269]
 
-[node name="Sun" type="Node3D" parent="Bodies" unique_id=1702137335]
+[node name="Star" type="Node3D" parent="Bodies" unique_id=1702137335]
 script = ExtResource("2_mw26y")
+r_radius = 6.0
+orbit_period = 0.0
+surface_grav = 0.0
+is_sun = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Sun" unique_id=984435357]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Star" unique_id=984435357]
 mesh = SubResource("SphereMesh_p0ug0")
 
-[node name="Area3D" type="Area3D" parent="Bodies/Sun" unique_id=675234398]
+[node name="Area3D" type="Area3D" parent="Bodies/Star" unique_id=675234398]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Sun/Area3D" unique_id=1389003158]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Star/Area3D" unique_id=1389003158]
 shape = SubResource("SphereShape3D_vv1ll")
 
-[node name="Earth" type="Node3D" parent="Bodies" unique_id=360780317]
+[node name="Astraeus" type="Node3D" parent="Bodies" unique_id=360780317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 0, 0)
+script = ExtResource("2_mw26y")
+r_radius = 1.4
+orbit_period = 5.0
+circular_start = true
+body_color = Color(0.6117017, 0.5570135, 0.5797086, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Astraeus" unique_id=1470086730]
+mesh = SubResource("SphereMesh_rhonb")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Astraeus" unique_id=1222724192]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Astraeus/Area3D" unique_id=1952076986]
+shape = SubResource("SphereShape3D_fp00p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bodies/Astraeus" unique_id=1259164993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 200, 0)
+mesh = SubResource("CylinderMesh_8haie")
+
+[node name="Hades" type="Node3D" parent="Bodies" unique_id=280498373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 0, 0)
+script = ExtResource("2_mw26y")
+r_radius = 0.7
+orbit_period = 10.0
+circular_start = true
+body_color = Color(0.9933631, 0.06568345, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Hades" unique_id=1091841249]
+mesh = SubResource("SphereMesh_rhonb")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Hades" unique_id=911140637]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Hades/Area3D" unique_id=973211960]
+shape = SubResource("SphereShape3D_fp00p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bodies/Hades" unique_id=620723273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 200, 0)
+mesh = SubResource("CylinderMesh_8haie")
+
+[node name="Gaia" type="Node3D" parent="Bodies" unique_id=407690451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 0, 0)
 script = ExtResource("2_mw26y")
 circular_start = true
-body_color = Color(3.5616756e-06, 0.6783902, 0.46749556, 1)
+body_color = Color(0.06226158, 0.53861296, 0, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Earth" unique_id=1470086730]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Gaia" unique_id=1379439020]
 mesh = SubResource("SphereMesh_rhonb")
 
-[node name="Area3D" type="Area3D" parent="Bodies/Earth" unique_id=1222724192]
+[node name="Area3D" type="Area3D" parent="Bodies/Gaia" unique_id=1193342498]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Earth/Area3D" unique_id=1952076986]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Gaia/Area3D" unique_id=105290925]
 shape = SubResource("SphereShape3D_fp00p")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bodies/Earth" unique_id=1259164993]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bodies/Gaia" unique_id=971043602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 200, 0)
+mesh = SubResource("CylinderMesh_8haie")
+
+[node name="Tartarus" type="Node3D" parent="Bodies" unique_id=1889888625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 0, 0)
+script = ExtResource("2_mw26y")
+r_radius = 2.0
+orbit_period = 19.0
+surface_grav = 0.8
+circular_start = true
+body_color = Color(0.8857633, 0.29646078, 0.76282525, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Tartarus" unique_id=1248649915]
+mesh = SubResource("SphereMesh_rhonb")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Tartarus" unique_id=1058868288]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Tartarus/Area3D" unique_id=1213072452]
+shape = SubResource("SphereShape3D_fp00p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bodies/Tartarus" unique_id=193174951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 200, 0)
+mesh = SubResource("CylinderMesh_8haie")
+
+[node name="Chronos" type="Node3D" parent="Bodies" unique_id=478773923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 0, 0)
+script = ExtResource("2_mw26y")
+r_radius = 3.1
+orbit_period = 23.0
+surface_grav = 1.5
+circular_start = true
+body_color = Color(0.47727358, 0.53496706, 0.92256814, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bodies/Chronos" unique_id=1453456261]
+mesh = SubResource("SphereMesh_rhonb")
+
+[node name="Area3D" type="Area3D" parent="Bodies/Chronos" unique_id=125097657]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bodies/Chronos/Area3D" unique_id=2103195216]
+shape = SubResource("SphereShape3D_fp00p")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bodies/Chronos" unique_id=1297261235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 200, 0)
 mesh = SubResource("CylinderMesh_8haie")
 

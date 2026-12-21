@@ -39,7 +39,7 @@ func resolve_force(bodies):
 	for b in bodies:
 		var magnitude:float = (b.unscaled_position-unscaled_position).length()
 		if magnitude != 0:
-			@warning_ignore("shadowed_variable")
+			#@warning_ignore("shadowed_variable")
 			var grav:float = (G * (b.mass * 10**b.mass_mult * mass)) / (magnitude**2)
 			temp_force = temp_force + grav * ((b.unscaled_position-unscaled_position) / magnitude)
 
