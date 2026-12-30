@@ -7,6 +7,7 @@ const invAu: float = 1.0/Au
 @export_group("Physical Properties")
 var mass: float
 var radius: float
+var orbital_radius: float = 0.0
 
 #@export var radius: float = 1.0
 @export var r_radius: float = 1.0
@@ -55,6 +56,14 @@ func _ready():
 	else:
 		mass = (surface_grav * (r_radius * earth_radius)**2) / G
 	radius = r_radius * 200 * 10 #radius in units
+	if not is_sun:
+		orbital_radius = pow((G * sun_mass * orbit_period**2)/(4 * PI**2), 1.0/3.0)
+		unscaled_position = Vector3(orbital_radius, 0, 0)
+	else: 
+		unscaled_position = Vector3.ZERO
+	
+	if circular_start:
+		initial_velocity = Vector3(0, 0, direction * sqrt(G * sun_mass / position.length()))
 	
 	add_to_group("Gravity_Affected")
 	unscaled_position = position * Au / 4696000

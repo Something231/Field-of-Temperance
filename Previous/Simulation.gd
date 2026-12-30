@@ -8,36 +8,25 @@ var all_players: Array[GravityPlayer] = []
 var all_gravity:Array = []
 @export var arb: float = 1
 var run_speed: float 
+var unit: float
 @onready var player: GravityPlayer = $"../Player"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().process_frame
 	all_bodies.clear()
-	var gravitational_parameter: float = 0
-	var total_mass: float = 0
+
 	for body in get_tree().get_nodes_in_group("Gravity_Affected"):
 		all_gravity.append(body)
 		if body is GravityBody:
 			all_bodies.append(body)
-			total_mass += body.mass * 10**body.mass_mult
-	gravitational_parameter = total_mass * G
+			unit = body.unit
 	print(all_bodies)
-	for i in all_bodies.size():
-		var b : GravityBody = all_bodies[i]
-		if b.circular_start:
-			if b.star_system == 1:
-				b.initial_velocity = Vector3(0, 0, b.direction * sqrt(G * b.sunmass / b.unscaled_position.length()))
-				b.velocity = b.initial_velocity
-			elif b.star_system == 2:
-				var next: GravityBody = all_bodies[(i+1) % all_bodies.size()]
-				b.initial_velocity = Vector3(0, 0, b.direction * (next.mass * pow(10, next.mass_mult) / total_mass) * sqrt(gravitational_parameter * (2/(b.unscaled_position - next.unscaled_position).length() - 1/(b.semi_major_axis_au*Au))))
-				b.velocity = b.initial_velocity
+
 	for b in all_bodies:
 		b.position = (b.unscaled_position-player.unscaled_position) * 4696000 * invAu
 	player.global_position = Vector3.ZERO
-	player.velocity = $"../Bodies/Earth".velocity
-	
+	player.velocity = $"../Bodies/Gaia".velocity
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
