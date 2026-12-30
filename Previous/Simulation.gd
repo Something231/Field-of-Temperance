@@ -1,15 +1,15 @@
 extends Node
 
 const G: float = 6.67428e-11
-const Au: float = 149597870700
-const invAu: float = 1.0/Au
 var all_bodies: Array[GravityBody] = []
 var all_players: Array[GravityPlayer] = []
 var all_gravity:Array = []
 @export var arb: float = 1
 var run_speed: float 
 var unit: float
+var inv_unit: float
 @onready var player: GravityPlayer = $"../Player"
+@onready var gaia: GravityPlayer = $"../Bodies/Gaia"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,9 +22,12 @@ func _ready() -> void:
 			all_bodies.append(body)
 			unit = body.unit
 	print(all_bodies)
-
+	inv_unit = 1.0/unit
+	
+	player.unscaled_position = Vector3(0, 500, 0) + gaia.unscaled_position
+	
 	for b in all_bodies:
-		b.position = (b.unscaled_position-player.unscaled_position) * 4696000 * invAu
+		b.position = (b.unscaled_position-player.unscaled_position) * unit
 	player.global_position = Vector3.ZERO
 	player.velocity = $"../Bodies/Gaia".velocity
 
@@ -39,7 +42,7 @@ func _process(delta: float) -> void:
 		else: 
 			b.resolve_position(run_speed)
 	for b in all_bodies:
-		b.position = (b.unscaled_position-player.unscaled_position) * 4696000 * invAu
+		b.position = (b.unscaled_position-player.unscaled_position) * unit
 		
 		print("Player global: ", player.global_position)
 		print("Player local: ", player.position)

@@ -1,8 +1,6 @@
 class_name GravityBody
 extends Node3D
 const G: float = 6.67428e-11
-const Au: float = 149597870700
-const invAu: float = 1.0/Au
 
 @export_group("Physical Properties")
 var mass: float
@@ -31,6 +29,7 @@ var unscaled_position: Vector3 = Vector3.ZERO
 var earth_radius: float = sqrt(G * 6 * 10*23)
 var unit: float = earth_radius / 2000
 var sun_mass = ((23200 * unit)**3 * 4 * PI**2)/(G * (5 * 60)**2)
+var inv_unit: float = 1.0/unit
 
 func resolve_position(mult:float):
 	unscaled_position = unscaled_position + velocity * mult + 0.5 * acceleration * (mult**2)
@@ -66,7 +65,7 @@ func _ready():
 		initial_velocity = Vector3(0, 0, direction * sqrt(G * sun_mass / position.length()))
 	
 	add_to_group("Gravity_Affected")
-	unscaled_position = position * Au / 4696000
+	unscaled_position = position * inv_unit
 	velocity = initial_velocity
 	var mesh: MeshInstance3D = $MeshInstance3D
 	var collision: CollisionShape3D = $Area3D/CollisionShape3D

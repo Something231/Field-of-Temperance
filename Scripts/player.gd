@@ -12,8 +12,7 @@ var rotating := false
 const mass: float = 2
 const mass_mult: float = 0
 const G: float = 6.67428e-11
-const Au: float = 149597870700
-const invAu: float = 1.0/Au
+
 const walk_speed: float = 250 * 40
 
 var unscaled_position: Vector3 = Vector3.ZERO
@@ -25,8 +24,12 @@ var movement_velocity: Vector3 = Vector3.ZERO
 
 var up: Vector3 = Vector3(0, 20, 0)
 var on_ground: bool = false
-@onready var earth: GravityBody = $"../Bodies/Earth"
+@onready var earth: GravityBody = $"../Bodies/Gaia"
 var nv := Vector3.ZERO
+
+var earth_radius: float = sqrt(G * 6 * 10*23)
+var unit: float = earth_radius / 2000
+var inv_unit: float = 1.0/unit
 
 func resolve_position(mult:float):
 	unscaled_position = unscaled_position + velocity * mult + 0.5 * acceleration * (mult**2) + movement_velocity * mult
@@ -67,7 +70,7 @@ func resolve_ground_collision():
 	var offset: Vector3 = unscaled_position - earth.unscaled_position
 	var distance: float = offset.length()
 	var normal: Vector3 = offset / distance
-	var minimum_distance: float = (earth.radius + 1.0) * Au / 4696000
+	var minimum_distance: float = (earth.radius + 1.0) * unit
 	if distance < minimum_distance:
 		unscaled_position = earth.unscaled_position + normal * minimum_distance
 		var inward_velocity: float = velocity.dot(normal)
@@ -92,8 +95,8 @@ func _input(event):
 	
 	if event is InputEventKey:
 		if event.keycode == KEY_SPACE and on_ground:
-			unscaled_position = unscaled_position + Vector3(0, 0.5, 0) * Au / 4696000
-			velocity = velocity + Vector3(0, 750, 0 )
+			unscaled_position = unscaled_position + Vector3(0, 0.5, 0) * unit
+			velocity = velocity + Vector3(0, 750, 0)
 
 func get_cam_perpendicular_direction() -> Vector3:
 		var ground_normal: Vector3 = (unscaled_position - earth.unscaled_position).normalized()
@@ -106,7 +109,6 @@ func _ready() -> void:
 	#print(position)
 	#print("start")
 	add_to_group("Gravity_Affected")
-	unscaled_position = position * Au / 4696000
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
