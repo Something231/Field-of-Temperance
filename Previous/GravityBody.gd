@@ -26,7 +26,7 @@ var unscaled_position: Vector3 = Vector3.ZERO
 @export_group("Visual Properties")
 @export var body_color: Color = Color.ORANGE_RED
 
-var earth_radius: float = sqrt(G * 6 * 10*23)
+var earth_radius: float = sqrt(G * 6 * 10**23)
 var unit: float = earth_radius / 2000
 var sun_mass = ((23200 * unit)**3 * 4 * PI**2)/(G * (5 * 60)**2)
 var inv_unit: float = 1.0/unit
@@ -40,7 +40,7 @@ func resolve_force(bodies):
 		var magnitude:float = (b.unscaled_position-unscaled_position).length()
 		if magnitude != 0:
 			#@warning_ignore("shadowed_variable")
-			var grav:float = (G * (b.mass * 10**b.mass_mult * mass)) / (magnitude**2)
+			var grav:float = (G * (b.mass * mass)) / (magnitude**2)
 			temp_force = temp_force + grav * ((b.unscaled_position-unscaled_position) / magnitude)
 
 func resolve_velocity(mult:float):
@@ -59,13 +59,14 @@ func _ready():
 		orbital_radius = pow((G * sun_mass * orbit_period**2)/(4 * PI**2), 1.0/3.0)
 		unscaled_position = Vector3(orbital_radius, 0, 0)
 	else: 
+		orbital_radius = 0
 		unscaled_position = Vector3.ZERO
 	
 	if circular_start:
-		initial_velocity = Vector3(0, 0, direction * sqrt(G * sun_mass / position.length()))
+		initial_velocity = Vector3(0, 0, direction * sqrt(G * sun_mass / orbital_radius))
 	
 	add_to_group("Gravity_Affected")
-	unscaled_position = position * inv_unit
+	
 	velocity = initial_velocity
 	var mesh: MeshInstance3D = $MeshInstance3D
 	var collision: CollisionShape3D = $Area3D/CollisionShape3D

@@ -22,10 +22,6 @@ material = SubResource("StandardMaterial3D_qge4x")
 [sub_resource type="CylinderMesh" id="CylinderMesh_8haie"]
 height = 500.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_8haie"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_awjja"]
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8haie"]
 height = 1.0
 
@@ -160,12 +156,6 @@ mesh = SubResource("CylinderMesh_8haie")
 
 [node name="Fake Bodies" type="Node3D" parent="." unique_id=1488320705]
 script = ExtResource("4_vv1ll")
-
-[node name="Sun" type="Node3D" parent="Fake Bodies" unique_id=1909501290]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Fake Bodies/Sun" unique_id=956293544]
-mesh = SubResource("SphereMesh_8haie")
-surface_material_override/0 = SubResource("StandardMaterial3D_awjja")
 
 [node name="Player" type="Node3D" parent="." unique_id=2049280088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4696000, 205, 0)

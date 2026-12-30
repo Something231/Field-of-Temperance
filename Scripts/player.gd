@@ -27,7 +27,7 @@ var on_ground: bool = false
 @onready var earth: GravityBody = $"../Bodies/Gaia"
 var nv := Vector3.ZERO
 
-var earth_radius: float = sqrt(G * 6 * 10*23)
+var earth_radius: float = sqrt(G * 6 * 10**23)
 var unit: float = earth_radius / 2000
 var inv_unit: float = 1.0/unit
 
@@ -43,7 +43,7 @@ func resolve_position(mult:float):
 func apply_normal_force(ground):
 	var magnitude:float = (ground.unscaled_position-unscaled_position).length()
 	if magnitude != 0:
-		var grav:float = (G * (ground.mass * 10**ground.mass_mult * mass * 10**mass_mult)) / (magnitude**2)
+		var grav:float = (G * (ground.mass * mass * 10**mass_mult)) / (magnitude**2)
 		temp_force = temp_force - grav * ((ground.unscaled_position-unscaled_position) / magnitude)
 	var normal: Vector3 = (unscaled_position - earth.unscaled_position).normalized()
 	var inward_velocity: float = velocity.dot(normal)
@@ -54,7 +54,7 @@ func resolve_force(bodies):
 	for b in bodies:
 		var magnitude:float = (b.unscaled_position-unscaled_position).length()
 		if magnitude != 0: 
-			var grav:float = (G * (b.mass * 10**b.mass_mult * mass * 10**mass_mult)) / (magnitude**2)
+			var grav:float = (G * (b.mass * mass * 10**mass_mult)) / (magnitude**2)
 			temp_force = temp_force + grav * ((b.unscaled_position-unscaled_position) / magnitude)
 	if on_ground:
 		apply_normal_force(earth)

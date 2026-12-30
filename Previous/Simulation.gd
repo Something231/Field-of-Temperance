@@ -9,7 +9,7 @@ var run_speed: float
 var unit: float
 var inv_unit: float
 @onready var player: GravityPlayer = $"../Player"
-@onready var gaia: GravityPlayer = $"../Bodies/Gaia"
+@onready var gaia: GravityBody = $"../Bodies/Gaia"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,7 +27,7 @@ func _ready() -> void:
 	player.unscaled_position = Vector3(0, 500, 0) + gaia.unscaled_position
 	
 	for b in all_bodies:
-		b.position = (b.unscaled_position-player.unscaled_position) * unit
+		b.position = (b.unscaled_position-player.unscaled_position) * inv_unit
 	player.global_position = Vector3.ZERO
 	player.velocity = $"../Bodies/Gaia".velocity
 
@@ -42,11 +42,11 @@ func _process(delta: float) -> void:
 		else: 
 			b.resolve_position(run_speed)
 	for b in all_bodies:
-		b.position = (b.unscaled_position-player.unscaled_position) * unit
+		b.position = (b.unscaled_position-player.unscaled_position) * inv_unit
 		
 		print("Player global: ", player.global_position)
 		print("Player local: ", player.position)
-		print("Earth global: ", $"../Bodies/Earth".global_position)
+		#print("Earth global: ", $"../Bodies/Earth".global_position)
 	for b in all_gravity:
 		b.resolve_force(all_bodies)
 	for b in all_gravity:
